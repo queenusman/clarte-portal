@@ -2,10 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clarté: The Attention Project</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -54,25 +51,39 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg);
+      background-color: #CFC5B8;
       color: var(--charcoal);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;
     }
 
     .app-shell {
       width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
       height: 100vh;
       height: 100dvh;
-      margin: 0;
       background-color: var(--bg);
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+      }
+      .app-shell {
+        height: min(860px, calc(100vh - 40px));
+        border-radius: 44px;
+        box-shadow: 0 18px 40px rgba(74, 62, 54, 0.16);
+        border: 1px solid rgba(74, 62, 54, 0.08);
+      }
     }
 
     .neu-card {
@@ -128,7 +139,6 @@
       -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 4px 12px rgba(145, 132, 118, 0.16);
       border-bottom: 1px solid rgba(255, 252, 248, 0.4);
-      padding-top: max(0.875rem, env(safe-area-inset-top));
     }
     .frosted-dock {
       background: rgba(217, 207, 194, 0.94);
@@ -136,13 +146,10 @@
       -webkit-backdrop-filter: blur(20px);
       box-shadow: 0 -4px 16px rgba(145, 132, 118, 0.2);
       border-top: 1px solid rgba(255, 252, 248, 0.4);
-      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
     }
 
     .view-panel {
       display: none;
-      max-width: 680px;
-      margin: 0 auto;
       animation: fadeUp 0.2s ease;
     }
     .view-panel.active {
@@ -263,7 +270,7 @@
     <header class="frosted-top sticky top-0 z-30 flex items-center justify-between px-5 py-3.5 shrink-0">
       <div class="w-full max-w-[680px] mx-auto flex items-center justify-between">
         <button onclick="switchTab('home')" class="text-left">
-          <span class="font-serif text-xl font-semibold tracking-tight text-charcoal">A Six Week Guided Programme</span>
+          <span class="font-serif text-xl font-semibold tracking-tight text-charcoal">Clarté: The Attention Project</span>
         </button>
         <button onclick="switchTab('join')" class="btn-primary px-4 py-1.5 rounded-full text-[11px] font-medium">
           Join
@@ -278,22 +285,16 @@
         <div class="neu-card p-5 space-y-3">
           <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">A Six Week Guided Programme</p>
           <h1 class="font-serif text-[27px] leading-[1.13] font-medium text-charcoal">
-            You admire exceptional minds. But look at what you’re feeding yours.
+            About the Programme
           </h1>
-         <p class="text-[12.5px] leading-relaxed text-graphite">
-            You have ambitions. A degree you want to earn. A skill you want to master. A business you want to build. A book you want to write. A body of work that proves what you are capable of.
+          <p class="text-[12.5px] leading-relaxed text-graphite">
+            The Attention Project is a six-week guided programme that develops the attention needed for serious learning, meaningful work and ambitious goals. You will examine how you use your attention, understand what interferes with it, and practise directing it deliberately. The programme begins with reading and builds your capacity to stay with information, engage with ideas, understand what you learn and put it to use.
           </p>
           <p class="text-[12.5px] leading-relaxed text-graphite">
-            But ambition alone will not get you there. Your ability to learn, understand, concentrate, and follow through will determine how much of that ambition becomes reality.
-          </p>
-          <p class="text-[12.5px] leading-relaxed text-graphite">
-            <strong class="text-charcoal font-medium">The Attention Project</strong> is a six-week guided programme designed to develop the attention required for serious learning, meaningful work and the pursuit of ambitious goals.
-          </p>
-          <p class="text-[12.5px] leading-relaxed text-graphite">
-            You will examine how you use your attention, understand what interferes with it, and practise directing it deliberately. Beginning with reading, you will build the capacity to stay with information, engage with ideas, understand what you learn and put that knowledge to work.
+            Each week combines short lessons with practical exercises and personal records. It works on mobile and desktop.
           </p>
           <p class="text-[11px] italic text-graphite">
-            For people in their 20s who intend to do something significant with their lives and are ready to develop the mental discipline to match.
+            This programme is for people in their 20s who intend to do something significant with their lives and are ready to develop the mental discipline to match.
           </p>
           <div class="flex gap-2.5 pt-1">
             <button onclick="switchTab('programme')" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-medium">
@@ -305,90 +306,36 @@
           </div>
         </div>
 
-       <!-- What does it take to become exceptional? -->
-        <div class="neu-card p-5 space-y-2.5 text-[12px] leading-relaxed text-graphite">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">What does it take to become exceptional?</p>
-          <p>• The ability to give a difficult subject your full attention until you truly understand it.</p>
-          <p>• The discipline to pursue knowledge beyond what is immediately useful or entertaining.</p>
-          <p>• The capacity to concentrate long enough to turn ideas into skills, and skills into meaningful work.</p>
-          <p>• The ability to resist distractions that compete with your ambitions.</p>
-          <p>• The habit of directing your mind towards what you want to understand, create, achieve and become.</p>
-          <p class="pt-1 text-charcoal font-medium">
-            Exceptional lives are not built on ambition alone. They require a mind capable of sustained attention, deep learning and deliberate action.
-          </p>
-        </div>
-
-        <!-- Accordions: Why it matters / Quiet cost / Deliberate attention -->
-        <div class="space-y-2.5">
-          <div class="acc-item neu-card-sm overflow-hidden">
-            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
-              <span class="text-[12.5px] font-semibold text-charcoal">The mind you’re building every day</span>
-              <span class="acc-chevron text-[10px] text-graphite">▾</span>
-            </button>
-            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
-              <p>Look at people like Serena Williams, Beyoncé, Jensen Huang and Taylor Swift. Different industries, different ambitions, different paths. Yet each has spent years developing an extraordinary command of their craft.</p>
-              <p>That kind of achievement demands more than wanting success. It demands the ability to study details others overlook, recognise mistakes, absorb difficult information, solve problems and keep working until the quality of your work improves.</p>
-              <p>Talent can give you a starting point. Ambition can give you direction. Knowledge can give you the tools. But attention determines how deeply you engage with those tools and how effectively you put them to use.</p>
-              <p class="pt-1 text-charcoal font-medium">You cannot do exceptional work with a mind that is rarely present for it.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-card-sm overflow-hidden">
-            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
-             <span class="text-[12.5px] font-semibold text-charcoal">What you’re sacrificing to distraction</span>
-              <span class="acc-chevron text-[10px] text-graphite">▾</span>
-            </button>
-            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
-              <p>The consequences of divided attention rarely appear immediately. They accumulate in the hours spent switching between tasks, the information you never fully absorb, the skills you never practise long enough to master and the ideas you never stay with long enough to develop.</p>
-              <p>Meaningful progress requires more than spending time on something. It requires giving it enough attention to understand what you are doing, recognise what needs to improve, work through difficulties and apply what you learn. Without that sustained engagement, hours can pass without producing much growth.</p>
-              <p>Multiply those hours across weeks, months and years, and the consequences become visible: the skill you never mastered, the knowledge you never acquired, the business you never built, the book you never finished.</p>
-              <p class="pt-1 text-charcoal font-medium">Your attention is what allows time, effort and knowledge to become meaningful progress. It is how you move beyond repeatedly starting towards actually developing, improving and accomplishing something.</p>
-            </div>
-          </div>
-
-          <div class="acc-item neu-card-sm overflow-hidden">
-            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
-             <span class="text-[12.5px] font-semibold text-charcoal">What becomes possible when you master your attention</span>
-              <span class="acc-chevron text-[10px] text-graphite">▾</span>
-            </button>
-            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
-              <p>Warren Buffett has built a remarkable career around the habit of reading, spending a significant part of his working day studying information and deepening his understanding. Bill Gates has also deliberately set aside periods known as Think Weeks, dedicating them to reading, reflection and exploring ideas.</p>
-              <p>Their routines are different, but they point to an important principle: <strong class="text-charcoal font-medium">exceptional thinking requires the time and attention to develop it.</strong></p>
-              <p>You do not have to adopt their schedules or ambitions. But whatever you hope to learn, build or accomplish, you need to give your mind the opportunity to engage deeply, absorb knowledge, question ideas and make connections.</p>
-              <p class="pt-1 text-charcoal font-medium">Serious ambitions require more than time on your calendar. They require your attention.</p>
-            </div>
-          </div>
-        </div>
-
-       <!-- Three skills you'll develop -->
+        <!-- Three skills you will develop -->
         <div class="neu-card p-4 space-y-2.5 text-[12px] leading-relaxed text-graphite">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">Three skills you’ll develop</p>
-          <p><strong class="text-charcoal">Attention:</strong> Develop the ability to direct your focus deliberately, remain engaged with difficult or demanding work, recognise when your mind wanders and bring it back without abandoning the task.</p>
-          <p><strong class="text-charcoal">Behaviour:</strong> Understand what drives your patterns of distraction, recognise the situations that pull your attention away and develop deliberate responses that help you protect your focus.</p>
-          <p><strong class="text-charcoal">Thinking while reading:</strong> Learn to engage deeply with information, follow complex ideas, test your understanding, recall important points and connect what you read to what you already know.</p>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">Three Skills You Will Develop</p>
+          <p><strong class="text-charcoal">Attention:</strong> Direct your focus deliberately, stay engaged with demanding work, notice when your mind wanders and return to the task.</p>
+          <p><strong class="text-charcoal">Behaviour:</strong> Understand what drives your patterns of distraction, recognise the situations that pull your attention away and build deliberate responses that protect your focus.</p>
+          <p><strong class="text-charcoal">Thinking while reading:</strong> Engage deeply with information, follow complex ideas, test your understanding, recall key points and connect what you read to what you already know.</p>
         </div>
 
-        <!-- Is This For You / What It Is Not Toggle -->
+        <!-- Who It Is For / What It Is Not Toggle -->
         <div class="neu-card p-4 space-y-3">
-         <div class="seg-track">
-            <button onclick="setHomeFit('for')" id="fit-for" class="seg-btn active">Is This Programme for You?</button>
+          <div class="seg-track">
+            <button onclick="setHomeFit('for')" id="fit-for" class="seg-btn active">Who It Is For</button>
             <button onclick="setHomeFit('not')" id="fit-not" class="seg-btn">What It Is Not</button>
           </div>
           <div id="fitpanel-for" class="space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
-            <p class="text-charcoal font-medium pb-0.5">This programme is for you if:</p>
+            <p class="text-charcoal font-medium pb-0.5">It is for you if:</p>
             <p>• You have ambitions you want to turn into real achievements and recognise that doing so requires the ability to concentrate, learn and follow through.</p>
-            <p>• You want to develop the discipline to stay with demanding tasks, even when they become difficult, repetitive or less exciting.</p>
-            <p>• You find yourself giving too much attention to your phone, notifications and other distractions, often at the expense of things that matter to you.</p>
-            <p>• You want to understand how your attention works and learn to direct it deliberately, rather than rely on motivation or generic productivity advice.</p>
+            <p>• You want to stay with demanding tasks, even when they become difficult, repetitive or less exciting.</p>
+            <p>• You give too much attention to your phone, notifications and other distractions, often at the expense of things that matter to you.</p>
+            <p>• You want to understand how your attention works and direct it deliberately, rather than rely on motivation or generic productivity advice.</p>
             <p>• You are willing to practise consistently, complete short exercises and track your progress throughout the six weeks.</p>
           </div>
           <div id="fitpanel-not" class="hidden space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
-            <p class="text-charcoal font-medium pb-0.5">What this programme is not</p>
-            <p>• <strong class="text-charcoal">Not a medical treatment:</strong> The programme does not treat ADHD or any medical or mental health condition.</p>
-            <p>• <strong class="text-charcoal">Not a diagnosis:</strong> It does not identify or diagnose attention disorders, and it is not a substitute for professional assessment or care.</p>
-            <p>• <strong class="text-charcoal">Not a digital detox:</strong> You do not have to abandon your phone, quit social media or disconnect from the digital world.</p>
-            <p>• <strong class="text-charcoal">Not a promise of perfect concentration:</strong> Distraction is a normal part of human attention. The goal is to develop the ability to recognise it, manage it and return to what matters.</p>
-            <p>• <strong class="text-charcoal">Not a guarantee of achievement:</strong> The programme cannot promise better grades, career success or specific results. It helps you develop attention skills that support learning, meaningful work and the pursuit of your goals.</p>
+            <p class="text-charcoal font-medium pb-0.5">What It Is Not</p>
+            <p>• <strong class="text-charcoal">Not a medical treatment.</strong> It does not treat ADHD or any medical or mental health condition.</p>
+            <p>• <strong class="text-charcoal">Not a diagnosis.</strong> It does not identify or diagnose attention disorders and is not a substitute for professional assessment or care.</p>
+            <p>• <strong class="text-charcoal">Not a digital detox.</strong> You do not have to give up your phone, quit social media or disconnect.</p>
+            <p>• <strong class="text-charcoal">Not a promise of perfect concentration.</strong> Distraction is a normal part of human attention. The goal is to recognise it, manage it and return to what matters.</p>
+            <p>• <strong class="text-charcoal">Not a guarantee of achievement.</strong> It cannot promise better grades, career success or specific results. It develops attention skills that support learning and meaningful work.</p>
+            <p>• <strong class="text-charcoal">Not a productivity course.</strong> It is not mainly about time management, planning or ticking off more tasks.</p>
           </div>
         </div>
 
@@ -400,8 +347,8 @@
       <!-- ==================== PROGRAMME ==================== -->
       <section id="view-programme" class="view-panel space-y-4">
         <div class="px-1">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Six Weeks · Guided · Mobile Friendly</p>
-          <h2 class="font-serif text-2xl font-medium text-charcoal">The Programme</h2>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Six Weeks · Guided · Mobile &amp; Desktop</p>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">The Six Weeks</h2>
         </div>
 
         <div id="week-pills" class="grid grid-cols-6 gap-2"></div>
@@ -412,31 +359,30 @@
       <section id="view-method" class="view-panel space-y-4">
         <div class="px-1">
           <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">How It Works</p>
-          <h2 class="font-serif text-2xl font-medium text-charcoal">Built around practice, not just information.</h2>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">Every module follows the same five-step loop.</h2>
         </div>
 
         <div class="neu-card p-5 space-y-2.5 text-[12.5px] leading-relaxed text-graphite">
-          <p>Every module follows the same five step loop: <strong class="text-charcoal font-medium">Understand, Observe, Practise, Reflect and Measure</strong>.</p>
-          <div id="stages-list" class="space-y-2 pt-1"></div>
+          <div id="stages-list" class="space-y-2"></div>
         </div>
 
         <div class="neu-card p-5 space-y-2 text-[12px] leading-relaxed text-graphite">
           <p class="text-xs font-semibold uppercase tracking-wider text-accent">Four Foundations</p>
           <p><strong class="text-charcoal">Sustained attention:</strong> Staying with relevant information over time: monitoring, persisting and returning to the task.</p>
           <p><strong class="text-charcoal">Measuring attention:</strong> Personal session records, behaviour observations and what you notice and feel, alongside supporting indicators like recall.</p>
-          <p><strong class="text-charcoal">Habits and self regulation:</strong> Spotting recurring contexts, cues and learned associations, then using environment changes, If Then plans and deliberate pauses.</p>
+          <p><strong class="text-charcoal">Habits and self-regulation:</strong> Spotting recurring contexts, cues and learned associations, then using environment changes, If-Then plans and deliberate pauses.</p>
           <p><strong class="text-charcoal">Active thinking:</strong> Telling moving through information apart from processing it: monitoring understanding, recalling without looking and explaining in your own words.</p>
         </div>
 
         <div class="neu-card-sm p-4 text-[11.5px] leading-relaxed text-graphite">
-          <strong class="text-charcoal">Honest about the science:</strong> The Attention Project doesn’t present its exercises as validated clinical tests, doesn’t diagnose attention difficulties and doesn’t promise permanent changes to your brain. Its measures support structured self observation.
+          <strong class="text-charcoal">Honest about the science:</strong> The programme's exercises are not validated clinical tests. It does not diagnose attention difficulties or promise permanent changes to your brain. Its measures support structured self-observation.
         </div>
       </section>
 
       <!-- ==================== FREE EXERCISE ==================== -->
       <section id="view-exercise" class="view-panel space-y-4">
         <div class="px-1">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">5 to 10 Minutes · No Sign Up Needed</p>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">5 to 10 minutes, no sign-up</p>
           <h2 class="font-serif text-2xl font-medium text-charcoal">Notice what happens when you read.</h2>
         </div>
 
@@ -465,11 +411,11 @@
         </div>
 
         <div class="neu-card p-5 space-y-2 text-[12px] leading-relaxed text-graphite">
-          <p class="text-xs font-semibold uppercase tracking-wider text-accent">Try it now</p>
-          <p>1. Pick something to read: a few pages of a book, an essay or an article that genuinely interests you.</p>
-          <p>2. Set your intention: “For the next few minutes, I’m going to read this.”</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent">Free Exercise</p>
+          <p>1. Pick something to read: a few pages of a book, or an essay or article that genuinely interests you.</p>
+          <p>2. Set your intention: "For the next few minutes, I'm going to read this."</p>
           <p>3. Read normally. When your mind wanders, notice it and return to the last sentence you remember.</p>
-          <p>4. Pause, close the text and jot down what you noticed:</p>
+          <p>4. Pause, close the text and note down what you noticed: What was the main idea? Did you notice your attention leave?</p>
           <textarea rows="3" class="neu-in w-full p-3 text-[12px] outline-none resize-none mt-1" placeholder="What was the main idea? Did you notice your attention leave?"></textarea>
         </div>
       </section>
@@ -492,26 +438,26 @@
       <section id="view-about" class="view-panel space-y-4">
         <div class="neu-card p-5 space-y-2.5 text-[12.5px] leading-relaxed text-graphite">
           <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">About Us</p>
-          <h3 class="font-serif text-xl font-medium text-charcoal">We exist to help people develop the attention needed to learn, think and achieve more.</h3>
-          <p><strong class="text-charcoal font-medium">Clarté Attention Programme</strong> was created around the belief that attention plays a fundamental role in what we understand, the knowledge we acquire, the skills we develop and the ambitions we turn into reality.</p>
-          <p>Our work focuses on making attention better understood and more deliberately developed. We draw on attention psychology, learning research and behavioural science, translating relevant findings into practical learning experiences.</p>
+          <h3 class="font-serif text-xl font-medium text-charcoal">What becomes possible when you treat attention like it matters?</h3>
+          <p>That’s the question The Attention Project was built around. It goes beyond reading or phone use. Attention shapes how you take in information, learn, reason, build skills and do demanding work.</p>
+          <p>This is the first programme in a broader body of work on developing thinking and learning. We draw on attention and learning psychology, plus behaviour science, and turn selected ideas into guided activities and personal observation.</p>
         </div>
         <div class="neu-card-sm p-4 space-y-1.5 text-[11.5px] text-graphite">
           <p class="text-xs font-semibold uppercase tracking-wider text-accent pb-1">What guides us</p>
-          <p><strong class="text-charcoal">Accuracy over exaggeration.</strong> We prioritise reliable research and honest explanations over dramatic claims.</p>
-          <p><strong class="text-charcoal">Practice alongside knowledge.</strong> We turn what you learn into exercises you can apply and evaluate.</p>
-          <p><strong class="text-charcoal">Understanding over judgement.</strong> We encourage personal observation to help you recognise your patterns and understand your attention.</p>
-          <p><strong class="text-charcoal">An environment built for learning.</strong> We provide a calm, focused space without unnecessary distractions.</p>
+          <p><strong class="text-charcoal">Accuracy over drama.</strong> We separate established findings, useful interpretations and open questions.</p>
+          <p><strong class="text-charcoal">Practice, not just information.</strong> You get real chances to observe and apply what you learn.</p>
+          <p><strong class="text-charcoal">Observation without judgement.</strong> Records help you understand yourself.</p>
+          <p><strong class="text-charcoal">A quiet learning space.</strong> No unnecessary feeds, notifications or distractions.</p>
         </div>
       </section>
 
       <!-- ==================== JOIN ==================== -->
       <section id="view-join" class="view-panel space-y-4">
         <div class="neu-card p-5 space-y-3">
-          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Founding Cohort</p>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Join the Founding Cohort</p>
           <h3 class="font-serif text-2xl font-medium text-charcoal">Begin The Attention Project.</h3>
           <p class="text-[12.5px] leading-relaxed text-graphite">
-            A six week guided programme for young adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+            A six-week guided programme for young adults who want to understand their attention and practise engaging more deliberately with reading and learning.
           </p>
           <div class="space-y-1.5 text-[12px] pt-1">
             <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Founding price</span><span class="font-medium text-charcoal">[PRICE]</span></div>
@@ -520,6 +466,7 @@
             <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Start date</span><span class="font-medium text-charcoal">[START DATE]</span></div>
             <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Access period</span><span class="font-medium text-charcoal">[ACCESS PERIOD]</span></div>
             <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Support</span><span class="font-medium text-charcoal">[SUPPORT EMAIL]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Checkout link</span><span class="font-medium text-charcoal">[CHECKOUT URL]</span></div>
           </div>
           <button onclick="showMessage('Add your checkout link ([CHECKOUT URL]) before publishing.')" class="btn-primary w-full py-3 rounded-xl text-xs font-medium mt-1">
             Join the Programme
@@ -532,25 +479,23 @@
     </main>
 
     <!-- Bottom Tab Bar (4 Items) -->
-    <nav class="frosted-dock sticky bottom-0 z-30 px-3 py-2.5 shrink-0">
-      <div class="w-full max-w-[680px] mx-auto flex items-center justify-between gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="nav-btn active">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
-          <span>Home</span>
-        </button>
-        <button onclick="switchTab('programme')" id="nav-programme" class="nav-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Programme</span>
-        </button>
-        <button onclick="switchTab('method')" id="nav-method" class="nav-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/></svg>
-          <span>Method</span>
-        </button>
-        <button onclick="switchTab('faq')" id="nav-faq" class="nav-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>FAQ</span>
-        </button>
-      </div>
+    <nav class="frosted-dock sticky bottom-0 z-30 flex items-center justify-between gap-1 px-3 py-2.5 shrink-0">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn active">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <button onclick="switchTab('programme')" id="nav-programme" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Programme</span>
+      </button>
+      <button onclick="switchTab('method')" id="nav-method" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/></svg>
+        <span>Method</span>
+      </button>
+      <button onclick="switchTab('faq')" id="nav-faq" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>FAQ</span>
+      </button>
     </nav>
 
     <!-- Toast Modal -->
@@ -564,9 +509,9 @@
 
   <script>
     const STAGES = [
-      ['01', 'Understand', 'Get a clear explanation of the psychological, behavioural or cognitive idea.'],
-      ['02', 'Observe', 'See how it appears in your ordinary life. The goal is information, not self judgement.'],
-      ['03', 'Practise', 'Do an activity tied to the lesson, such as reading, recognising cues or preparing responses.'],
+      ['01', 'Understand', 'A clear explanation of the psychological, behavioural or cognitive idea.'],
+      ['02', 'Observe', 'See how it appears in your ordinary life. The goal is information, not self-judgement.'],
+      ['03', 'Practise', 'An activity tied to the lesson, such as reading, recognising cues or preparing responses.'],
       ['04', 'Reflect', 'What made it easier or harder? Read your results without overinterpreting one session.'],
       ['05', 'Measure', 'Record session completion, difficulty, noticed lapses and recall as personal observations.'],
     ];
@@ -576,23 +521,23 @@
         num: 1, title: 'Find Your Starting Point',
         idea: 'Understand sustained focus, observe your patterns and create your personal starting record.',
         modules: [
-          ['Understanding Attention', 'What staying focused really involves: internal versus external distraction, monitoring, persistence and recovery.'],
+          ['Understanding Attention', 'What staying focused involves: internal versus external distraction, monitoring, persistence and recovery.'],
           ['Your Attention Patterns', 'Observe one or two ordinary reading, study or work sessions over 24 hours.'],
-          ['Your Baseline', 'Complete three 15 minute reading sessions over 3 to 5 days with alertness, lapse tallies and 0 to 3 recall.'],
-          ['Understanding Your Habits', 'Identify two cue → behaviour → consequence loops and draft one specific If Then plan.'],
-          ['Your First Attention Practice', 'One controlled 10 minute reading session. Notice and return without tallying lapses.'],
-          ['Personal Attention Report', 'Review your records, habit map and reflections. Choose one priority for Week 2.'],
+          ['Your Baseline', 'Complete three 15-minute reading sessions over 3 to 5 days, recording alertness, lapse tallies and recall (0 to 3).'],
+          ['Understanding Your Habits', 'Identify two cue → behaviour → consequence loops and draft one specific If-Then plan.'],
+          ['Your First Attention Practice', 'One controlled 10-minute reading session. Notice and return without tallying lapses.'],
+          ['Personal Attention Report', 'Review your records, habit map and reflections, then choose one priority for Week 2.'],
         ],
       },
       {
         num: 2, title: 'Why You Reach for Your Phone',
         idea: 'Understand why certain things keep pulling your attention, and start building a more deliberate response.',
         modules: [
-          ['Why We Seek Stimulation', 'How your internal state and environment shape attention; instant stimulation versus delayed reward activities.'],
+          ['Why We Seek Stimulation', 'How your internal state and environment shape attention; instant stimulation versus delayed-reward activities.'],
           ['The Reward Behind the Behaviour', 'How checking or switching gives curiosity, novelty, relief or another quick payoff.'],
-          ['Spotting the Urge to Switch', 'An urge isn’t an action. Notice the first urge and decide: act, wait or continue.'],
-          ['Five Minutes Without Stimulation', 'One five minute period without optional input. An observation exercise, not a dopamine detox.'],
-          ['Practise a Different Response', 'Test the If Then plan from Week 1 during an ordinary session.'],
+          ['Spotting the Urge to Switch', 'An urge isn\'t an action. Notice the first urge and decide: act, wait or continue.'],
+          ['Five Minutes Without Stimulation', 'One five-minute period without optional input. An observation exercise, not a dopamine detox.'],
+          ['Practise a Different Response', 'Test your Week 1 If-Then plan during an ordinary session.'],
           ['Week 2 Behaviour Report', 'Review what you noticed and choose a focus for Week 3.'],
         ],
       },
@@ -604,15 +549,15 @@
           ['Setting Realistic Reading Blocks', 'Choose bounded blocks that suit your schedule, such as 10 to 20 minutes.'],
           ['Staying When It Gets Slow', 'Practise staying a little longer through a quiet or slow passage without forcing it.'],
           ['Returning After a Lapse', 'Practise a calm return without treating a lapse as failure.'],
-          ['Progressive Reading Practice', 'Two or three sessions of roughly 10 to 20 minutes with a short reflection after each.'],
+          ['Progressive Reading Practice', 'Two or three sessions of roughly 10 to 20 minutes, with a short reflection after each.'],
           ['Week 3 Endurance Report', 'Review completed sessions, realistic duration, what helped and one focus for Week 4.'],
         ],
       },
       {
         num: 4, title: 'Read to Understand, Not Just Finish',
-        idea: 'Go from staying with the text to actively processing it, noticing when understanding slips and rebuilding ideas.',
+        idea: 'Move from staying with the text to actively processing it, noticing when understanding slips and rebuilding ideas.',
         modules: [
-          ['Passive Reading and the Fluency Illusion', 'How familiarity can feel like understanding; levels of processing and the look away explanation.'],
+          ['Passive Reading and the Fluency Illusion', 'How familiarity can feel like understanding; levels of processing and the look-away explanation.'],
           ['Noticing When Meaning Breaks Down', 'Spot unfamiliar terms, interruptions or fatigue. Pause, reread or note a question.'],
           ['Active Processing', 'Use why and how prompts and brief summaries. For fiction, notice motives and change.'],
           ['Recall Without Looking Back', 'Close the text, recall two or three ideas, then check them.'],
@@ -626,8 +571,8 @@
         modules: [
           ['Why Transitions Pull Us Into Autopilot', 'Identify one specific moment when scrolling, switching or drifting tends to happen.'],
           ['Working With Tiredness and Real Limits', 'Tell automatic escape apart from a genuine need to rest.'],
-          ['The Deliberate Pause', 'Notice an urge, pause briefly, work out what’s driving it and choose your next move.'],
-          ['Design One Simple Transition Routine', 'Draft one If Then plan tied to an early, observable cue.'],
+          ['The Deliberate Pause', 'Notice an urge, pause briefly, work out what\'s driving it and choose your next move.'],
+          ['Design One Simple Transition Routine', 'Draft one If-Then plan tied to an early, observable cue.'],
           ['Everyday Transition Practice', 'Test your plan over 3 to 5 ordinary days in one or two recurring moments.'],
           ['Week 5 Everyday Life Report', 'What made it easier or harder? Choose one adjustment for Week 6.'],
         ],
@@ -637,25 +582,22 @@
         idea: 'Repeat your Week 1 reading baseline under comparable conditions and build a realistic Personal Attention Plan.',
         modules: [
           ['Prepare Your Comparison', 'Find your Week 1 records and choose three different but comparable unfamiliar passages.'],
-          ['Your Week 6 Assessment', 'Three 15 minute reading sessions over 3 to 5 days using the exact Week 1 procedure.'],
-          ['Week 1 vs. Week 6, Honestly', 'Compare each measure separately. Consider sleep, workload, stress and passage difficulty.'],
+          ['Your Week 6 Assessment', 'Three 15-minute reading sessions over 3 to 5 days, using the exact Week 1 procedure.'],
+          ['Week 1 vs. Week 6, Honestly', 'Compare each measure separately, considering sleep, workload, stress and passage difficulty.'],
           ['What Actually Helped', 'Sort strategies into Keep, Optional and Drop for now.'],
-          ['Build Your Personal Attention Plan', 'One concise page covering your focus block, low energy version, environment and If Then plan.'],
-          ['Programme Completion', 'Save your records and keep going on your own with no streak pressure.'],
+          ['Build Your Personal Attention Plan', 'One concise page covering your focus block, low-energy version, environment and If-Then plan.'],
+          ['Programme Completion', 'Save your records and keep going on your own, with no streak pressure.'],
         ],
       },
     ];
 
     const FAQS = [
-      ['What exactly is The Attention Project?', 'A six week guided programme on sustained focus, behaviour awareness and active reading. It combines short lessons with practical exercises and personal records.'],
-      ['Is this a productivity course?', 'No. It isn’t mainly about time management, planning or ticking off more tasks. It’s about understanding and practising attention and engagement.'],
-      ['Is it a phone detox?', 'No. The programme looks at how your environment and habits, including phone habits, influence your attention. You don’t have to give up your phone or technology.'],
-      ['Do I have to quit social media?', 'No. We ask you to observe how your own digital habits interact with the things you want to engage in. That’s it.'],
-      ['Is it suitable if I have ADHD?', 'The programme isn’t designed to diagnose or treat ADHD or any other condition, and isn’t a substitute for professional assessment or treatment.'],
-      ['Will I be more focused after six weeks?', 'Everyone’s experience differs. The programme gives you structured chances to understand and practise attention related skills, but it can’t guarantee a particular outcome.'],
+      ['Is this a phone detox? Do I have to quit social media?', 'No. The programme looks at how your environment and habits, including phone habits, influence your attention. You only observe how your digital habits interact with what you want to engage in.'],
+      ['Is it suitable if I have ADHD?', 'The programme isn\'t designed to diagnose or treat ADHD or any other condition, and isn\'t a substitute for professional assessment or treatment.'],
+      ['Will I be more focused after six weeks?', 'Everyone\'s experience differs. The programme gives you structured chances to understand and practise attention-related skills, but it can\'t guarantee a particular outcome.'],
       ['Can I do it on my phone?', 'Yes. It works on mobile as well as computers.'],
-      ['Are all six weeks available immediately?', '[CONFIRM: state clearly whether weeks are released weekly or all at once, and the release day/time.]'],
-      ['What if I miss a week?', 'Missing an activity doesn’t mean you’ve failed. You can pick up from where you are, subject to the published access terms. [Insert access and catch up policy.]'],
+      ['Are all six weeks available immediately?', '[CONFIRM: state whether weeks are released weekly or all at once, and the release day/time.]'],
+      ['What if I miss a week?', 'Missing an activity doesn\'t mean you\'ve failed. You can pick up from where you are, subject to the published access terms. [Insert access and catch-up policy.]'],
       ['How do I contact you?', 'For enrolment or access questions, email [SUPPORT EMAIL].'],
     ];
 
