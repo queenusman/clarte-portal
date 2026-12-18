@@ -148,6 +148,26 @@
       border-top: 1px solid rgba(255, 252, 248, 0.4);
     }
 
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 0.95rem;
+    }
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--charcoal);
+    }
+
     .view-panel {
       display: none;
       animation: fadeUp 0.2s ease;
@@ -268,10 +288,7 @@
 
     <!-- Top Header -->
     <header class="frosted-top sticky top-0 z-30 flex items-center justify-between px-5 py-3.5 shrink-0">
-      <div class="w-full max-w-[680px] mx-auto flex items-center justify-between">
-        <button onclick="switchTab('home')" class="text-left">
-          <span class="font-serif text-xl font-semibold tracking-tight text-charcoal">Clarté: The Attention Project</span>
-        </button>
+      <div class="w-full max-w-[680px] mx-auto flex items-center justify-end">
         <button onclick="switchTab('join')" class="btn-primary px-4 py-1.5 rounded-full text-[11px] font-medium">
           Join
         </button>
@@ -285,7 +302,7 @@
         <div class="neu-card p-5 space-y-3">
           <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">A Six Week Guided Programme</p>
           <h1 class="font-serif text-[27px] leading-[1.13] font-medium text-charcoal">
-            About the Programme
+            Clarté: The Attention Project
           </h1>
           <p class="text-[12.5px] leading-relaxed text-graphite">
             The Attention Project is a six-week guided programme that develops the attention needed for serious learning, meaningful work and ambitious goals. You will examine how you use your attention, understand what interferes with it, and practise directing it deliberately. The programme begins with reading and builds your capacity to stay with information, engage with ideas, understand what you learn and put it to use.
@@ -322,20 +339,24 @@
           </div>
           <div id="fitpanel-for" class="space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
             <p class="text-charcoal font-medium pb-0.5">It is for you if:</p>
-            <p>• You have ambitions you want to turn into real achievements and recognise that doing so requires the ability to concentrate, learn and follow through.</p>
-            <p>• You want to stay with demanding tasks, even when they become difficult, repetitive or less exciting.</p>
-            <p>• You give too much attention to your phone, notifications and other distractions, often at the expense of things that matter to you.</p>
-            <p>• You want to understand how your attention works and direct it deliberately, rather than rely on motivation or generic productivity advice.</p>
-            <p>• You are willing to practise consistently, complete short exercises and track your progress throughout the six weeks.</p>
+            <ul class="bullet-list">
+              <li>You have ambitions you want to turn into real achievements and recognise that doing so requires the ability to concentrate, learn and follow through.</li>
+              <li>You want to stay with demanding tasks, even when they become difficult, repetitive or less exciting.</li>
+              <li>You give too much attention to your phone, notifications and other distractions, often at the expense of things that matter to you.</li>
+              <li>You want to understand how your attention works and direct it deliberately, rather than rely on motivation or generic productivity advice.</li>
+              <li>You are willing to practise consistently, complete short exercises and track your progress throughout the six weeks.</li>
+            </ul>
           </div>
           <div id="fitpanel-not" class="hidden space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
             <p class="text-charcoal font-medium pb-0.5">What It Is Not</p>
-            <p>• <strong class="text-charcoal">Not a medical treatment.</strong> It does not treat ADHD or any medical or mental health condition.</p>
-            <p>• <strong class="text-charcoal">Not a diagnosis.</strong> It does not identify or diagnose attention disorders and is not a substitute for professional assessment or care.</p>
-            <p>• <strong class="text-charcoal">Not a digital detox.</strong> You do not have to give up your phone, quit social media or disconnect.</p>
-            <p>• <strong class="text-charcoal">Not a promise of perfect concentration.</strong> Distraction is a normal part of human attention. The goal is to recognise it, manage it and return to what matters.</p>
-            <p>• <strong class="text-charcoal">Not a guarantee of achievement.</strong> It cannot promise better grades, career success or specific results. It develops attention skills that support learning and meaningful work.</p>
-            <p>• <strong class="text-charcoal">Not a productivity course.</strong> It is not mainly about time management, planning or ticking off more tasks.</p>
+            <ul class="bullet-list">
+              <li><strong class="text-charcoal">Not a medical treatment.</strong> It does not treat ADHD or any medical or mental health condition.</li>
+              <li><strong class="text-charcoal">Not a diagnosis.</strong> It does not identify or diagnose attention disorders and is not a substitute for professional assessment or care.</li>
+              <li><strong class="text-charcoal">Not a digital detox.</strong> You do not have to give up your phone, quit social media or disconnect.</li>
+              <li><strong class="text-charcoal">Not a promise of perfect concentration.</strong> Distraction is a normal part of human attention. The goal is to recognise it, manage it and return to what matters.</li>
+              <li><strong class="text-charcoal">Not a guarantee of achievement.</strong> It cannot promise better grades, career success or specific results. It develops attention skills that support learning and meaningful work.</li>
+              <li><strong class="text-charcoal">Not a productivity course.</strong> It is not mainly about time management, planning or ticking off more tasks.</li>
+            </ul>
           </div>
         </div>
       </section>
