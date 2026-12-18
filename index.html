@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarté: The Attention Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#DFD5C8',
+            surface: '#DFD5C8',
+            stone: '#D5CABC',
+            graphite: '#726458',
+            charcoal: '#4A3E36',
+            accent: '#4A3E36',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #DFD5C8;
+      --surface: #DFD5C8;
+      --graphite: #726458;
+      --charcoal: #4A3E36;
+      --accent: #4A3E36;
+      --shadow-dark: rgba(120, 105, 90, 0.42);
+      --shadow-light: rgba(255, 250, 243, 0.85);
+      --neu-out: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      --neu-out-sm: 5px 5px 11px var(--shadow-dark), -5px -5px 11px var(--shadow-light);
+      --neu-in: inset 5px 5px 11px var(--shadow-dark), inset -5px -5px 11px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #CFC5B8;
+      color: var(--charcoal);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 0;
+      }
+      .app-shell {
+        height: min(860px, calc(100vh - 40px));
+        border-radius: 44px;
+        box-shadow: 0 18px 40px rgba(74, 62, 54, 0.16);
+        border: 1px solid rgba(74, 62, 54, 0.08);
+      }
+    }
+
+    .neu-card {
+      background-color: var(--surface);
+      box-shadow: var(--neu-out);
+      border-radius: 24px;
+      border: none;
+    }
+    .neu-card-sm {
+      background-color: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: 18px;
+      border: none;
+    }
+    .neu-in {
+      background-color: var(--bg);
+      box-shadow: var(--neu-in);
+      border-radius: 16px;
+      color: var(--charcoal);
+      border: none;
+    }
+    .neu-in-sm {
+      background-color: var(--bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 12px;
+      border: none;
+    }
+    .neu-btn {
+      background-color: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--charcoal);
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .neu-btn:active {
+      box-shadow: var(--neu-in-sm);
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: #F5EFE8;
+      box-shadow: 5px 5px 12px var(--shadow-dark), -3px -3px 8px rgba(255, 250, 243, 0.55);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    .frosted-top {
+      background: rgba(227, 218, 208, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 4px 12px rgba(145, 132, 118, 0.16);
+      border-bottom: 1px solid rgba(255, 252, 248, 0.4);
+    }
+    .frosted-dock {
+      background: rgba(217, 207, 194, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -4px 16px rgba(145, 132, 118, 0.2);
+      border-top: 1px solid rgba(255, 252, 248, 0.4);
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeUp 0.2s ease;
+    }
+    .view-panel.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #app-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .seg-track {
+      background: var(--bg);
+      box-shadow: var(--neu-in-sm);
+      border-radius: 14px;
+      padding: 5px;
+      display: flex;
+      gap: 5px;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--graphite);
+      transition: all 0.18s ease;
+    }
+    .seg-btn.active {
+      background-color: var(--accent);
+      color: #F5EFE8;
+      box-shadow: 3px 3px 8px var(--shadow-dark);
+    }
+
+    .week-pill {
+      background: var(--surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--graphite);
+      border-radius: 12px;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    .week-pill.active {
+      background-color: var(--accent);
+      color: #F5EFE8;
+      box-shadow: 3px 3px 8px var(--shadow-dark);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 6px;
+      border-radius: 14px;
+      color: var(--graphite);
+      font-size: 10px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      flex: 1;
+    }
+    .nav-btn.active {
+      color: var(--charcoal);
+      background: var(--bg);
+      box-shadow: var(--neu-in-sm);
+      font-weight: 600;
+    }
+
+    .acc-body { display: none; }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-chevron { transform: rotate(180deg); }
+    .acc-chevron { transition: transform 0.2s ease; }
+
+    /* 3-second splash screen (no skip) */
+    #splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background-color: #EDE6DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.7s ease;
+    }
+    #splash-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #splash-screen img {
+      width: 68%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 3-Second Splash Screen -->
+    <div id="splash-screen" aria-hidden="true">
+      <img src="logo.jpeg" alt="Clarté" />
+    </div>
+
+    <!-- Top Header -->
+    <header class="frosted-top sticky top-0 z-30 flex items-center justify-between px-5 py-3.5 shrink-0">
+      <button onclick="switchTab('home')" class="flex items-center gap-2 text-left">
+        <span class="w-2 h-2 rounded-full bg-accent inline-block"></span>
+        <span class="font-serif text-xl font-semibold tracking-tight text-charcoal">Clarté</span>
+      </button>
+      <button onclick="switchTab('join')" class="btn-primary px-4 py-1.5 rounded-full text-[11px] font-medium">
+        Join
+      </button>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="app-scroll" class="px-5 pt-5 pb-28">
+      <!-- ==================== HOME ==================== -->
+      <section id="view-home" class="view-panel active space-y-4">
+        <div class="neu-card p-5 space-y-3">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">A Six Week Guided Programme</p>
+          <h1 class="font-serif text-[27px] leading-[1.13] font-medium text-charcoal">
+            Your attention is the most valuable thing you own. Stop giving it away.
+          </h1>
+          <p class="text-[12.5px] leading-relaxed text-graphite">
+            You’ve got goals. Maybe a degree, a skill, a business, a book, a body of work you’re proud of. You’ve got the drive, too. What you’re missing is the one thing that makes drive count: the ability to actually stay with the work while you’re doing it.
+          </p>
+          <p class="text-[12.5px] leading-relaxed text-graphite">
+            <strong class="text-charcoal font-medium">The Attention Project</strong> is a six week guided programme that helps you see where your focus goes, understand why it leaves, and practise bringing it back. It starts with something you do every day: reading.
+          </p>
+          <p class="text-[11px] italic text-graphite">
+            Made for people in their 20s with big plans and a phone that has other ideas.
+          </p>
+          <div class="flex gap-2.5 pt-1">
+            <button onclick="switchTab('programme')" class="btn-primary flex-1 py-2.5 rounded-xl text-xs font-medium">
+              Start the Programme
+            </button>
+            <button onclick="switchTab('exercise')" class="neu-btn flex-1 py-2.5 rounded-xl text-xs font-medium">
+              Try a Free Exercise
+            </button>
+          </div>
+        </div>
+
+        <!-- You know this feeling -->
+        <div class="neu-card p-5 space-y-2.5 text-[12px] leading-relaxed text-graphite">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">You know this feeling</p>
+          <p>• You read a page, then realise you took in none of it.</p>
+          <p>• You opened your phone “for a second.” Twenty minutes later, you’re somewhere else entirely.</p>
+          <p>• You sit down to study, write, build or practise, and your brain heads for the exit the moment it gets hard or quiet.</p>
+          <p>• You’re always busy. You’re not always moving forward.</p>
+          <p class="pt-1 text-charcoal font-medium">
+            That isn’t a character flaw. Attention is limited, and almost everything around you is competing for it. But time near the work is not the same as attention on the work.
+          </p>
+        </div>
+
+        <!-- Accordions: Why it matters / Quiet cost / Deliberate attention -->
+        <div class="space-y-2.5">
+          <div class="acc-item neu-card-sm overflow-hidden">
+            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+              <span class="text-[12.5px] font-semibold text-charcoal">Why attention matters more than you think</span>
+              <span class="acc-chevron text-[10px] text-graphite">▾</span>
+            </button>
+            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
+              <p>Look at Serena Williams, Beyoncé, Jensen Huang or Taylor Swift. Their fields are completely different. What they share is years of deep, sustained focus: noticing details, fixing mistakes, absorbing what’s hard and going again.</p>
+              <p>Talent, discipline and ambition matter. But none of them work well if your mind is somewhere else while you work. Attention is what turns effort into progress. It doesn’t replace talent, knowledge or hard work, and it guarantees nothing. But without it, everything else is harder to use.</p>
+            </div>
+          </div>
+
+          <div class="acc-item neu-card-sm overflow-hidden">
+            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+              <span class="text-[12.5px] font-semibold text-charcoal">The quiet cost of a divided day</span>
+              <span class="acc-chevron text-[10px] text-graphite">▾</span>
+            </button>
+            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
+              <p>The loss is easy to miss because it happens in small pieces. A quick check. Another notification. One more switch. Add it up over weeks and months, and that’s the unfinished book, the skill that never developed, the idea that stayed an idea.</p>
+              <p>This isn’t about squeezing productivity out of every hour. Rest, friends, fun and doing nothing all belong in a good life. It’s about checking whether the things you say matter to you are getting enough of your attention to grow.</p>
+            </div>
+          </div>
+
+          <div class="acc-item neu-card-sm overflow-hidden">
+            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+              <span class="text-[12.5px] font-semibold text-charcoal">What deliberate attention makes room for</span>
+              <span class="acc-chevron text-[10px] text-graphite">▾</span>
+            </button>
+            <div class="acc-body px-4 pb-4 space-y-2 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-3">
+              <p>Warren Buffett has spoken about spending much of his working day reading. Bill Gates is known for his Think Weeks, set aside purely for reading and thinking. Nobody needs to copy their schedules. The takeaway is simpler: serious goals need room for serious thought.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Skills You'll Build -->
+        <div class="neu-card p-4 space-y-2.5 text-[12px] leading-relaxed text-graphite">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent">Three skills you’ll build</p>
+          <p><strong class="text-charcoal">Attention:</strong> Notice when your focus drifts, stay with something when it stops being exciting, and come back after a lapse or interruption.</p>
+          <p><strong class="text-charcoal">Behaviour:</strong> Understand the triggers behind your habits, and prepare a response ahead of time instead of deciding in the heat of the moment.</p>
+          <p><strong class="text-charcoal">Thinking while reading:</strong> Process what you read, check your understanding and rebuild key ideas, rather than just scrolling past information.</p>
+        </div>
+
+        <!-- Is This For You / What It Is Not Toggle -->
+        <div class="neu-card p-4 space-y-3">
+          <div class="seg-track">
+            <button onclick="setHomeFit('for')" id="fit-for" class="seg-btn active">Is This for You?</button>
+            <button onclick="setHomeFit('not')" id="fit-not" class="seg-btn">What It Is Not</button>
+          </div>
+          <div id="fitpanel-for" class="space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
+            <p>• You want to read and learn more consistently.</p>
+            <p>• You lose focus when something is demanding, quiet or just not exciting.</p>
+            <p>• You notice a pattern of switching tasks or checking your phone.</p>
+            <p>• You want to understand your own attention instead of following generic advice.</p>
+            <p>• You’re willing to do short exercises and keep a simple personal record.</p>
+          </div>
+          <div id="fitpanel-not" class="hidden space-y-1.5 text-[12px] leading-relaxed text-graphite px-1">
+            <p>• Not a treatment for ADHD or any medical or mental health condition.</p>
+            <p>• Not a diagnosis, and no substitute for professional care.</p>
+            <p>• Not a phone blocker, and you don’t have to quit your phone or social media.</p>
+            <p>• Not a promise you’ll never get distracted.</p>
+            <p>• Not a guarantee of better grades or career results.</p>
+          </div>
+        </div>
+
+        <p class="text-center text-[11px] text-graphite pt-1">
+          <button onclick="switchTab('about')" class="underline underline-offset-2 hover:text-charcoal">About The Attention Project</button>
+        </p>
+      </section>
+
+      <!-- ==================== PROGRAMME ==================== -->
+      <section id="view-programme" class="view-panel space-y-4">
+        <div class="px-1">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Six Weeks · Guided · Mobile Friendly</p>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">The Programme</h2>
+        </div>
+
+        <div id="week-pills" class="grid grid-cols-6 gap-2"></div>
+        <div id="week-content" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== METHOD ==================== -->
+      <section id="view-method" class="view-panel space-y-4">
+        <div class="px-1">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">How It Works</p>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">Built around practice, not just information.</h2>
+        </div>
+
+        <div class="neu-card p-5 space-y-2.5 text-[12.5px] leading-relaxed text-graphite">
+          <p>Every module follows the same five step loop: <strong class="text-charcoal font-medium">Understand, Observe, Practise, Reflect and Measure</strong>.</p>
+          <div id="stages-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <div class="neu-card p-5 space-y-2 text-[12px] leading-relaxed text-graphite">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent">Four Foundations</p>
+          <p><strong class="text-charcoal">Sustained attention:</strong> Staying with relevant information over time: monitoring, persisting and returning to the task.</p>
+          <p><strong class="text-charcoal">Measuring attention:</strong> Personal session records, behaviour observations and what you notice and feel, alongside supporting indicators like recall.</p>
+          <p><strong class="text-charcoal">Habits and self regulation:</strong> Spotting recurring contexts, cues and learned associations, then using environment changes, If Then plans and deliberate pauses.</p>
+          <p><strong class="text-charcoal">Active thinking:</strong> Telling moving through information apart from processing it: monitoring understanding, recalling without looking and explaining in your own words.</p>
+        </div>
+
+        <div class="neu-card-sm p-4 text-[11.5px] leading-relaxed text-graphite">
+          <strong class="text-charcoal">Honest about the science:</strong> The Attention Project doesn’t present its exercises as validated clinical tests, doesn’t diagnose attention difficulties and doesn’t promise permanent changes to your brain. Its measures support structured self observation.
+        </div>
+      </section>
+
+      <!-- ==================== FREE EXERCISE ==================== -->
+      <section id="view-exercise" class="view-panel space-y-4">
+        <div class="px-1">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">5 to 10 Minutes · No Sign Up Needed</p>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">Notice what happens when you read.</h2>
+        </div>
+
+        <div class="neu-card p-6 flex flex-col items-center space-y-4">
+          <div class="seg-track w-full max-w-[210px]">
+            <button onclick="setTimerMinutes(5)" id="tbtn-5" class="seg-btn active">5 min</button>
+            <button onclick="setTimerMinutes(10)" id="tbtn-10" class="seg-btn">10 min</button>
+          </div>
+
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <svg class="w-44 h-44 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#D2C7B9" stroke-width="6" />
+              <circle id="timer-ring" cx="60" cy="60" r="52" fill="none" stroke="#4A3E36" stroke-width="6"
+                stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-display" class="text-3xl font-semibold tracking-tight text-charcoal tabular-nums">05:00</span>
+              <span id="timer-status" class="text-[10px] uppercase tracking-widest text-graphite mt-1">Ready</span>
+            </div>
+          </div>
+
+          <div class="flex gap-3 w-full">
+            <button onclick="toggleTimer()" id="timer-toggle" class="btn-primary flex-1 py-3 rounded-xl text-xs font-medium">Start</button>
+            <button onclick="resetTimer()" class="neu-btn px-5 py-3 rounded-xl text-xs font-medium">Reset</button>
+          </div>
+        </div>
+
+        <div class="neu-card p-5 space-y-2 text-[12px] leading-relaxed text-graphite">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent">Try it now</p>
+          <p>1. Pick something to read: a few pages of a book, an essay or an article that genuinely interests you.</p>
+          <p>2. Set your intention: “For the next few minutes, I’m going to read this.”</p>
+          <p>3. Read normally. When your mind wanders, notice it and return to the last sentence you remember.</p>
+          <p>4. Pause, close the text and jot down what you noticed:</p>
+          <textarea rows="3" class="neu-in w-full p-3 text-[12px] outline-none resize-none mt-1" placeholder="What was the main idea? Did you notice your attention leave?"></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== FAQ ==================== -->
+      <section id="view-faq" class="view-panel space-y-4">
+        <div class="px-1">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Questions, Answered</p>
+          <h2 class="font-serif text-2xl font-medium text-charcoal">FAQ</h2>
+        </div>
+        <input id="faq-search" oninput="renderFaqs(this.value)" type="text" placeholder="Search FAQ..."
+          class="neu-in w-full px-4 py-2.5 text-[12px] outline-none" />
+        <div id="faq-list" class="space-y-2"></div>
+        <p class="text-center text-[11px] text-graphite pt-1">
+          <button onclick="switchTab('about')" class="underline underline-offset-2 hover:text-charcoal">About The Attention Project</button>
+        </p>
+      </section>
+
+      <!-- ==================== ABOUT ==================== -->
+      <section id="view-about" class="view-panel space-y-4">
+        <div class="neu-card p-5 space-y-2.5 text-[12.5px] leading-relaxed text-graphite">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">About Us</p>
+          <h3 class="font-serif text-xl font-medium text-charcoal">What becomes possible when you treat attention like it matters?</h3>
+          <p>That’s the question The Attention Project was built around. It goes beyond reading or phone use. Attention shapes how you take in information, learn, reason, build skills and do demanding work.</p>
+          <p>This is the first programme in a broader body of work on developing thinking and learning. We draw on attention and learning psychology, plus behaviour science, and turn selected ideas into guided activities and personal observation.</p>
+        </div>
+        <div class="neu-card-sm p-4 space-y-1.5 text-[11.5px] text-graphite">
+          <p class="text-xs font-semibold uppercase tracking-wider text-accent pb-1">What guides us</p>
+          <p><strong class="text-charcoal">Accuracy over drama.</strong> We separate established findings, useful interpretations and open questions.</p>
+          <p><strong class="text-charcoal">Practice, not just information.</strong> You get real chances to observe and apply what you learn.</p>
+          <p><strong class="text-charcoal">Observation without judgement.</strong> Records help you understand yourself.</p>
+          <p><strong class="text-charcoal">A quiet learning space.</strong> No unnecessary feeds, notifications or distractions.</p>
+        </div>
+      </section>
+
+      <!-- ==================== JOIN ==================== -->
+      <section id="view-join" class="view-panel space-y-4">
+        <div class="neu-card p-5 space-y-3">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Founding Cohort</p>
+          <h3 class="font-serif text-2xl font-medium text-charcoal">Begin The Attention Project.</h3>
+          <p class="text-[12.5px] leading-relaxed text-graphite">
+            A six week guided programme for young adults who want to understand their attention and practise engaging more deliberately with reading and learning.
+          </p>
+          <div class="space-y-1.5 text-[12px] pt-1">
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Founding price</span><span class="font-medium text-charcoal">[PRICE]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Local payment</span><span class="font-medium text-charcoal">[NGN PRICE]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">International</span><span class="font-medium text-charcoal">[USD PRICE]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Start date</span><span class="font-medium text-charcoal">[START DATE]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Access period</span><span class="font-medium text-charcoal">[ACCESS PERIOD]</span></div>
+            <div class="neu-in-sm px-3 py-2 flex justify-between gap-2"><span class="text-graphite">Support</span><span class="font-medium text-charcoal">[SUPPORT EMAIL]</span></div>
+          </div>
+          <button onclick="showMessage('Add your checkout link ([CHECKOUT URL]) before publishing.')" class="btn-primary w-full py-3 rounded-xl text-xs font-medium mt-1">
+            Join the Programme
+          </button>
+        </div>
+        <p class="text-center text-[10.5px] text-graphite px-2">
+          © [YEAR] The Attention Project. All rights reserved. Educational programme, not medical advice.
+        </p>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (4 Items) -->
+    <nav class="frosted-dock sticky bottom-0 z-30 flex items-center justify-between gap-1 px-3 py-2.5 shrink-0">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-btn active">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span>Home</span>
+      </button>
+      <button onclick="switchTab('programme')" id="nav-programme" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Programme</span>
+      </button>
+      <button onclick="switchTab('method')" id="nav-method" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/></svg>
+        <span>Method</span>
+      </button>
+      <button onclick="switchTab('faq')" id="nav-faq" class="nav-btn">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>FAQ</span>
+      </button>
+    </nav>
+
+    <!-- Toast Modal -->
+    <div id="msg-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-6">
+      <div class="neu-card max-w-xs w-full p-5 text-center space-y-3">
+        <p id="msg-text" class="text-[13px] text-charcoal leading-relaxed"></p>
+        <button onclick="closeMessage()" class="btn-primary px-6 py-2 rounded-full text-xs font-medium">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STAGES = [
+      ['01', 'Understand', 'Get a clear explanation of the psychological, behavioural or cognitive idea.'],
+      ['02', 'Observe', 'See how it appears in your ordinary life. The goal is information, not self judgement.'],
+      ['03', 'Practise', 'Do an activity tied to the lesson, such as reading, recognising cues or preparing responses.'],
+      ['04', 'Reflect', 'What made it easier or harder? Read your results without overinterpreting one session.'],
+      ['05', 'Measure', 'Record session completion, difficulty, noticed lapses and recall as personal observations.'],
+    ];
+
+    const WEEKS = [
+      {
+        num: 1, title: 'Find Your Starting Point',
+        idea: 'Understand sustained focus, observe your patterns and create your personal starting record.',
+        modules: [
+          ['Understanding Attention', 'What staying focused really involves: internal versus external distraction, monitoring, persistence and recovery.'],
+          ['Your Attention Patterns', 'Observe one or two ordinary reading, study or work sessions over 24 hours.'],
+          ['Your Baseline', 'Complete three 15 minute reading sessions over 3 to 5 days with alertness, lapse tallies and 0 to 3 recall.'],
+          ['Understanding Your Habits', 'Identify two cue → behaviour → consequence loops and draft one specific If Then plan.'],
+          ['Your First Attention Practice', 'One controlled 10 minute reading session. Notice and return without tallying lapses.'],
+          ['Personal Attention Report', 'Review your records, habit map and reflections. Choose one priority for Week 2.'],
+        ],
+      },
+      {
+        num: 2, title: 'Why You Reach for Your Phone',
+        idea: 'Understand why certain things keep pulling your attention, and start building a more deliberate response.',
+        modules: [
+          ['Why We Seek Stimulation', 'How your internal state and environment shape attention; instant stimulation versus delayed reward activities.'],
+          ['The Reward Behind the Behaviour', 'How checking or switching gives curiosity, novelty, relief or another quick payoff.'],
+          ['Spotting the Urge to Switch', 'An urge isn’t an action. Notice the first urge and decide: act, wait or continue.'],
+          ['Five Minutes Without Stimulation', 'One five minute period without optional input. An observation exercise, not a dopamine detox.'],
+          ['Practise a Different Response', 'Test the If Then plan from Week 1 during an ordinary session.'],
+          ['Week 2 Behaviour Report', 'Review what you noticed and choose a focus for Week 3.'],
+        ],
+      },
+      {
+        num: 3, title: 'Build Your Reading Stamina',
+        idea: 'Stay engaged with a chosen text for manageable, gradually adjusted stretches and return calmly after lapses.',
+        modules: [
+          ['What Reading Endurance Really Involves', 'Attention naturally fluctuates. Review Weeks 1 and 2 and pick one difficult moment.'],
+          ['Setting Realistic Reading Blocks', 'Choose bounded blocks that suit your schedule, such as 10 to 20 minutes.'],
+          ['Staying When It Gets Slow', 'Practise staying a little longer through a quiet or slow passage without forcing it.'],
+          ['Returning After a Lapse', 'Practise a calm return without treating a lapse as failure.'],
+          ['Progressive Reading Practice', 'Two or three sessions of roughly 10 to 20 minutes with a short reflection after each.'],
+          ['Week 3 Endurance Report', 'Review completed sessions, realistic duration, what helped and one focus for Week 4.'],
+        ],
+      },
+      {
+        num: 4, title: 'Read to Understand, Not Just Finish',
+        idea: 'Go from staying with the text to actively processing it, noticing when understanding slips and rebuilding ideas.',
+        modules: [
+          ['Passive Reading and the Fluency Illusion', 'How familiarity can feel like understanding; levels of processing and the look away explanation.'],
+          ['Noticing When Meaning Breaks Down', 'Spot unfamiliar terms, interruptions or fatigue. Pause, reread or note a question.'],
+          ['Active Processing', 'Use why and how prompts and brief summaries. For fiction, notice motives and change.'],
+          ['Recall Without Looking Back', 'Close the text, recall two or three ideas, then check them.'],
+          ['Active Reading Practice', 'Two or three reading sessions using one light engagement technique and a short recall.'],
+          ['Week 4 Engagement Report', 'Keep what felt useful and natural; drop what felt too heavy.'],
+        ],
+      },
+      {
+        num: 5, title: 'Take It Into Real Life',
+        idea: 'Carry your skills beyond reading sessions into ordinary moments: waking up, finishing work, waiting and getting home.',
+        modules: [
+          ['Why Transitions Pull Us Into Autopilot', 'Identify one specific moment when scrolling, switching or drifting tends to happen.'],
+          ['Working With Tiredness and Real Limits', 'Tell automatic escape apart from a genuine need to rest.'],
+          ['The Deliberate Pause', 'Notice an urge, pause briefly, work out what’s driving it and choose your next move.'],
+          ['Design One Simple Transition Routine', 'Draft one If Then plan tied to an early, observable cue.'],
+          ['Everyday Transition Practice', 'Test your plan over 3 to 5 ordinary days in one or two recurring moments.'],
+          ['Week 5 Everyday Life Report', 'What made it easier or harder? Choose one adjustment for Week 6.'],
+        ],
+      },
+      {
+        num: 6, title: 'Lock It In and Make Your Plan',
+        idea: 'Repeat your Week 1 reading baseline under comparable conditions and build a realistic Personal Attention Plan.',
+        modules: [
+          ['Prepare Your Comparison', 'Find your Week 1 records and choose three different but comparable unfamiliar passages.'],
+          ['Your Week 6 Assessment', 'Three 15 minute reading sessions over 3 to 5 days using the exact Week 1 procedure.'],
+          ['Week 1 vs. Week 6, Honestly', 'Compare each measure separately. Consider sleep, workload, stress and passage difficulty.'],
+          ['What Actually Helped', 'Sort strategies into Keep, Optional and Drop for now.'],
+          ['Build Your Personal Attention Plan', 'One concise page covering your focus block, low energy version, environment and If Then plan.'],
+          ['Programme Completion', 'Save your records and keep going on your own with no streak pressure.'],
+        ],
+      },
+    ];
+
+    const FAQS = [
+      ['What exactly is The Attention Project?', 'A six week guided programme on sustained focus, behaviour awareness and active reading. It combines short lessons with practical exercises and personal records.'],
+      ['Is this a productivity course?', 'No. It isn’t mainly about time management, planning or ticking off more tasks. It’s about understanding and practising attention and engagement.'],
+      ['Is it a phone detox?', 'No. The programme looks at how your environment and habits, including phone habits, influence your attention. You don’t have to give up your phone or technology.'],
+      ['Do I have to quit social media?', 'No. We ask you to observe how your own digital habits interact with the things you want to engage in. That’s it.'],
+      ['Is it suitable if I have ADHD?', 'The programme isn’t designed to diagnose or treat ADHD or any other condition, and isn’t a substitute for professional assessment or treatment.'],
+      ['Will I be more focused after six weeks?', 'Everyone’s experience differs. The programme gives you structured chances to understand and practise attention related skills, but it can’t guarantee a particular outcome.'],
+      ['Can I do it on my phone?', 'Yes. It works on mobile as well as computers.'],
+      ['Are all six weeks available immediately?', '[CONFIRM: state clearly whether weeks are released weekly or all at once, and the release day/time.]'],
+      ['What if I miss a week?', 'Missing an activity doesn’t mean you’ve failed. You can pick up from where you are, subject to the published access terms. [Insert access and catch up policy.]'],
+      ['How do I contact you?', 'For enrolment or access questions, email [SUPPORT EMAIL].'],
+    ];
+
+    function switchTab(name) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const navBtn = document.getElementById('nav-' + name);
+      if (navBtn) navBtn.classList.add('active');
+      document.getElementById('app-scroll').scrollTop = 0;
+    }
+
+    function setHomeFit(id) {
+      ['for', 'not'].forEach(k => {
+        document.getElementById('fit-' + k).classList.toggle('active', k === id);
+        document.getElementById('fitpanel-' + k).classList.toggle('hidden', k !== id);
+      });
+    }
+
+    function renderStages() {
+      document.getElementById('stages-list').innerHTML = STAGES.map(s => `
+        <div class="neu-in-sm p-3 flex gap-3 items-start">
+          <span class="text-[11px] font-semibold text-accent shrink-0 pt-0.5">${s[0]}</span>
+          <div class="text-[12px]">
+            <p class="font-semibold text-charcoal">${s[1]}</p>
+            <p class="text-graphite leading-snug">${s[2]}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWeek(num) {
+      const w = WEEKS.find(item => item.num === num) || WEEKS[0];
+      document.getElementById('week-pills').innerHTML = WEEKS.map(item =>
+        `<button onclick="renderWeek(${item.num})" class="week-pill ${item.num === w.num ? 'active' : ''}">W${item.num}</button>`
+      ).join('');
+      document.getElementById('week-content').innerHTML = `
+        <div class="neu-card p-5 space-y-1.5">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">Week ${w.num}</p>
+          <h3 class="font-serif text-xl font-medium text-charcoal">${w.title}</h3>
+          <p class="text-[12px] leading-relaxed text-graphite">${w.idea}</p>
+        </div>
+        <div class="space-y-2">
+          ${w.modules.map((m, i) => `
+            <div class="acc-item neu-card-sm overflow-hidden">
+              <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left gap-2">
+                <span class="text-[12px] font-medium text-charcoal">${i + 1}. ${m[0]}</span>
+                <span class="acc-chevron text-[10px] text-graphite shrink-0">▾</span>
+              </button>
+              <div class="acc-body px-4 pb-3.5 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-2.5">
+                ${m[1]}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderFaqs(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = FAQS.filter(([question, answer]) =>
+        question.toLowerCase().includes(q) || answer.toLowerCase().includes(q)
+      );
+      document.getElementById('faq-list').innerHTML = filtered.length
+        ? filtered.map(f => `
+          <div class="acc-item neu-card-sm overflow-hidden">
+            <button onclick="this.parentElement.classList.toggle('open')" class="w-full px-4 py-3 flex items-center justify-between text-left gap-2">
+              <span class="text-[12px] font-medium text-charcoal">${f[0]}</span>
+              <span class="acc-chevron text-[10px] text-graphite shrink-0">▾</span>
+            </button>
+            <div class="acc-body px-4 pb-3.5 text-[12px] leading-relaxed text-graphite border-t border-charcoal/5 pt-2.5">
+              ${f[1]}
+            </div>
+          </div>
+        `).join('')
+        : `<p class="text-[12px] text-graphite text-center py-4">No matching questions found.</p>`;
+    }
+
+    const RING_CIRC = 326.73;
+    let totalSeconds = 300;
+    let remainingSeconds = 300;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const s = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const progress = 1 - remainingSeconds / totalSeconds;
+      document.getElementById('timer-ring').style.strokeDashoffset = (RING_CIRC * progress).toFixed(2);
+    }
+
+    function setTimerMinutes(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      [5, 10].forEach(v => document.getElementById('tbtn-' + v).classList.toggle('active', v === mins));
+      document.getElementById('timer-toggle').textContent = 'Start';
+      document.getElementById('timer-status').textContent = 'Ready';
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timer-toggle').textContent = 'Resume';
+        document.getElementById('timer-status').textContent = 'Paused';
+        return;
+      }
+      if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+      document.getElementById('timer-toggle').textContent = 'Pause';
+      document.getElementById('timer-status').textContent = 'Reading';
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('timer-toggle').textContent = 'Restart';
+          document.getElementById('timer-status').textContent = 'Complete';
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      setTimerMinutes(totalSeconds / 60);
+    }
+
+    function showMessage(text) {
+      document.getElementById('msg-text').textContent = text;
+      document.getElementById('msg-modal').classList.remove('hidden');
+    }
+
+    function closeMessage() {
+      document.getElementById('msg-modal').classList.add('hidden');
+    }
+
+    window.onload = () => {
+      renderStages();
+      renderWeek(1);
+      renderFaqs();
+      updateTimerUI();
+
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('fade-out');
+          setTimeout(() => splash.remove(), 750);
+        }
+      }, 3000);
+    };
+  </script>
+</body>
+</html>
